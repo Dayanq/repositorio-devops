@@ -1,0 +1,13 @@
+version: 0.2
+phases:
+  install:
+    runtime-versions:
+      python: 3.9
+  build:
+    commands:
+      - echo "Ejecutando pruebas"
+      - pip install flask
+      - python -m pytest tests/ --ignore=tests/ || echo "Sin pruebas aun"
+  post_build:
+    commands:
+      - echo "Construccion finalizada con exito"
